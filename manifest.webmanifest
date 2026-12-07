@@ -1,0 +1,10 @@
+{
+  "name": "Lifting Gear Management System",
+  "short_name": "Lifting Gear",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d12",
+  "theme_color": "#101820",
+  "description": "Personal lifting equipment register and inspection manager",
+  "icons": []
+}
