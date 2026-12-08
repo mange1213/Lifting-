@@ -1,0 +1,9 @@
+{
+  "name": "Lifting Gear Manager V2",
+  "short_name": "Lifting Gear",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111315",
+  "theme_color": "#151719",
+  "icons": []
+}

@@ -1,126 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lifting Gear Manager</title>
-<style>
-:root{--orange:#FF5A00;--green:#39FF14;--bg:#101214;--panel:#1b1f22;--panel2:#242a2e;--white:#f5f7f8;--muted:#aab2b8;--red:#ff3030;--line:#343b40}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 Arial,Helvetica,sans-serif}
-header{background:#080a0b;border-bottom:3px solid var(--orange);padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:3px solid var(--green);border-radius:12px;display:grid;place-items:center;color:var(--green);font-size:25px;font-weight:900;box-shadow:0 0 13px #39ff1450}
-h1{font-size:clamp(18px,3vw,25px);margin:0;letter-spacing:1px}header small{color:var(--orange);font-weight:bold;letter-spacing:2px}
-#clock{color:var(--muted);font-size:12px;text-align:right}
-.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 80px)}
-nav{background:#0b0d0e;border-right:1px solid var(--line);padding:15px 10px}
-nav button{width:100%;text-align:left;background:transparent;color:#dce1e4;border:1px solid transparent;padding:12px;border-radius:8px;margin:3px 0;font-weight:700;cursor:pointer}
-nav button:hover,nav button.active{background:#272d30;border-color:var(--orange);color:var(--green)}
-main{padding:24px;max-width:1500px;width:100%;margin:auto}
-h2{margin:0 0 18px;font-size:24px}h3{margin:0 0 12px;color:var(--green)}
-.muted{color:var(--muted)}.orange{color:var(--orange)}.green{color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
-.stat{background:linear-gradient(145deg,#252b2f,#171a1c);border:1px solid #394147;border-left:5px solid var(--orange);border-radius:10px;padding:17px}
-.stat:nth-child(even){border-left-color:var(--green)}.stat strong{display:block;font-size:30px;margin-top:4px}.stat span{color:var(--muted);font-size:12px;font-weight:bold;letter-spacing:1px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-button,.btn{background:var(--orange);color:#101010;border:0;border-radius:7px;padding:10px 14px;font-weight:800;cursor:pointer}
-button.greenbtn{background:var(--green)}button.dark{background:#333b40;color:white;border:1px solid #4a555c}button.danger{background:var(--red);color:white}
-button:hover{filter:brightness(1.12)}button:disabled{opacity:.4;cursor:not-allowed}
-label{display:block;color:#d6dcdf;font-size:13px;font-weight:bold;margin:9px 0 4px}
-input,select,textarea{width:100%;padding:10px;background:#0e1112;border:1px solid #475158;border-radius:6px;color:white;font:inherit}
-textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.full{grid-column:1/-1}
-table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--green);background:#111516;position:sticky;top:0}tr:hover td{background:#242a2e}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
-.tag{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:900;background:#394147;color:white}.tag.good{background:#164b20;color:#aaffaa}.tag.warn{background:#65400b;color:#ffd18b}.tag.bad{background:#701818;color:#fff}
-.checkrow{display:flex;align-items:center;gap:10px;padding:9px;border-bottom:1px solid var(--line)}.checkrow input{width:auto;transform:scale(1.2)}
-.hidden{display:none!important}.notice{padding:12px;border-radius:8px;background:#30220e;border:1px solid var(--orange);color:#ffd0b5;margin:12px 0}.dangerbox{padding:14px;background:#4b1010;border:2px solid var(--red);color:white;font-weight:900;text-align:center;letter-spacing:1px;border-radius:8px}
-footer{color:#899399;font-size:11px;text-align:center;padding:24px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:7px}nav button{white-space:nowrap;width:auto;padding:9px 12px}main{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){header{padding:10px}.grid{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{font-size:24px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}#clock{display:none}}
-@media print{body{background:white;color:black}header,nav,.actions,.noprint,button{display:none!important}.layout{display:block}main{padding:0}.panel,.stat{background:white;color:black;border:1px solid #bbb;break-inside:avoid}th{color:black;background:#eee}td,th{color:black}.muted{color:#444}}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151719"><meta name="description" content="Lifting Gear Management System">
+<title>Lifting Gear Manager V2</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><div class="brand"><div class="logo">LG</div><div><h1>LIFTING GEAR MANAGER</h1><small>INSPECTION &amp; EQUIPMENT CONTROL</small></div></div><div id="clock">LOCAL EQUIPMENT REGISTER</div></header>
-<div class="layout">
-<nav id="nav">
-<button class="active" data-page="dashboard">▦ Dashboard</button>
-<button data-page="equipment">▣ Equipment Register</button>
-<button data-page="preuse">✓ Pre-use Inspection</button>
-<button data-page="bookout">↗ Book Out</button>
-<button data-page="bookin">↙ Book In</button>
-<button data-page="formal">◷ Formal Inspections</button>
-<button data-page="quarantine">⚠ Quarantine</button>
-<button data-page="reports">▤ Reports</button>
-<button data-page="backup">⇧ Backup &amp; Restore</button>
-</nav>
-<main id="main"></main>
+<header class="topbar">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 100 100" aria-label="Lifting hook and safety tick"><path d="M48 8v18c0 8 6 14 14 14h8v11H61c-14 0-24-11-24-25V8" fill="none" stroke="#ff5a00" stroke-width="9" stroke-linecap="round"/><path d="M71 43c12 7 15 22 7 33-9 13-29 16-42 6-7-5-10-12-10-20" fill="none" stroke="#ff5a00" stroke-width="9" stroke-linecap="round"/><path d="m42 65 10 10 22-25" fill="none" stroke="#39ff14" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="18" r="7" fill="#ff5a00"/></svg></div><div><strong>LIFTING GEAR</strong><span>MANAGEMENT SYSTEM</span></div></div>
+  <div class="top-actions"><span class="live-dot"></span><span>LOCAL MODE</span><button id="backupQuick" class="outline">Backup</button></div>
+</header>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav">
+    <button class="nav-btn active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-btn" data-page="equipment">▤ <span>Equipment Register</span></button>
+    <button class="nav-btn" data-page="staff">♙ <span>Staff Register</span></button>
+    <button class="nav-btn" data-page="preuse">✓ <span>Pre-use Inspection</span></button>
+    <button class="nav-btn" data-page="bookout">↗ <span>Book-Out</span></button>
+    <button class="nav-btn" data-page="bookin">↙ <span>Book-In</span></button>
+    <button class="nav-btn" data-page="formal">▣ <span>Formal Inspections</span></button>
+    <button class="nav-btn" data-page="quarantine">⚠ <span>Quarantine</span></button>
+    <button class="nav-btn" data-page="history">⇄ <span>Movement History</span></button>
+    <button class="nav-btn" data-page="reports">▥ <span>Reports & Backup</span></button>
+  </nav>
+  <div class="side-foot"><b>LGMS / V2.0</b><small>Industrial equipment control</small></div>
+</aside>
+<main class="main">
+  <div class="mobile-head"><button id="menuToggle" class="icon-btn">☰</button><span id="mobileTitle">Dashboard</span></div>
+  <div id="page" aria-live="polite"></div>
+  <footer>Record-keeping aid only · Follow applicable legislation, competent-person requirements, manufacturer instructions and site procedures.</footer>
+</main>
 </div>
-<footer>Lifting Gear Manager • Local data is stored in this browser on this device. Export regular backups.</footer>
-<script>
-const KEY='lgm_v2_data';
-const CATS=['Shackles','Webbing Slings','Chain Slings','Other Lifting Equipment'];
-const empty=()=>({equipment:[],preuse:[],movements:[],formal:[],quarantine:[]});
-let db=load(),page='dashboard',editId=null;
-function load(){try{return {...empty(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return empty()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function id(){return 'R'+Date.now().toString(36).toUpperCase()}
-function dateNow(){return new Date().toISOString().slice(0,16)}
-function fmt(s){if(!s)return '—';return new Date(s).toLocaleString()}
-function equip(idv){return db.equipment.find(x=>x.id===idv)}
-function status(e){if(e.status==='Quarantined')return 'Quarantined';if(e.status==='Booked Out')return 'Booked Out';if(e.nextDue){let d=new Date(e.nextDue),now=new Date(),soon=new Date();soon.setDate(soon.getDate()+30);if(d<now)return 'Overdue';if(d<=soon)return 'Inspection Due'}return 'Available'}
-function tag(s){let c=['Available','PASS','Passed','Up to date'].includes(s)?'good':['Inspection Due','Booked Out','Due soon'].includes(s)?'warn':['Overdue','FAIL','Failed','Quarantined'].includes(s)?'bad':'';return `<span class="tag ${c}">${esc(s)}</span>`}
-function go(p){page=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
-document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
-function render(){let root=document.getElementById('main');({dashboard:dash,equipment:equipmentPage,preuse:preusePage,bookout:bookoutPage,bookin:bookinPage,formal:formalPage,quarantine:quarantinePage,reports:reportsPage,backup:backupPage}[page]||dash)(root)}
-function dash(root){let counts={total:db.equipment.length,available:0,booked:0,due:0,overdue:0,quarantine:0};db.equipment.forEach(e=>{let s=status(e);if(s==='Available')counts.available++;if(s==='Booked Out')counts.booked++;if(s==='Inspection Due')counts.due++;if(s==='Overdue')counts.overdue++;if(s==='Quarantined')counts.quarantine++});
-root.innerHTML=`<h2>Dashboard <span class="orange">/ Overview</span></h2><p class="muted">Live summary of your lifting equipment register.</p><div class="grid">
-${[['TOTAL EQUIPMENT',counts.total],['AVAILABLE',counts.available],['BOOKED OUT',counts.booked],['INSPECTIONS DUE SOON',counts.due],['OVERDUE INSPECTIONS',counts.overdue],['QUARANTINED',counts.quarantine]].map((x,i)=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}</div>
-<div class="actions"><button onclick="go('equipment')">+ ADD EQUIPMENT</button><button class="greenbtn" onclick="go('preuse')">START PRE-USE INSPECTION</button><button class="dark" onclick="go('bookout')">BOOK OUT EQUIPMENT</button></div>
-<div class="panel"><h3>Equipment requiring attention</h3>${attentionTable()}</div>
-<div class="notice">Safety reminder: A pre-use inspection must be completed and passed before book-out. Any failed or suspected defect must be taken out of service and assessed.</div>`}
-function attentionTable(){let rows=db.equipment.filter(e=>['Overdue','Inspection Due','Quarantined'].includes(status(e)));if(!rows.length)return '<p class="muted">No equipment currently requires attention.</p>';return `<div class="tablewrap"><table><thead><tr><th>ID</th><th>Description</th><th>Category</th><th>Status</th><th>Next due</th></tr></thead><tbody>${rows.map(e=>`<tr><td>${esc(e.id)}</td><td>${esc(e.desc)}</td><td>${esc(e.cat)}</td><td>${tag(status(e))}</td><td>${esc(e.nextDue||'—')}</td></tr>`).join('')}</tbody></table></div>`}
-function equipmentPage(root){root.innerHTML=`<h2>Equipment Register</h2><div class="panel"><h3>${editId?'Edit equipment':'Register new equipment'}</h3><form id="equipForm" class="formgrid">
-<div><label>Equipment ID *</label><input name="id" required placeholder="e.g. SH-001" value="${editId?esc(equip(editId)?.id):''}" ${editId?'readonly':''}></div>
-<div><label>Category *</label><select name="cat" required>${CATS.map(c=>`<option ${editId&&equip(editId)?.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
-<div><label>Description *</label><input name="desc" required value="${editId?esc(equip(editId)?.desc):''}"></div>
-<div><label>Size</label><input name="size" value="${editId?esc(equip(editId)?.size):''}"></div>
-<div><label>WLL</label><input name="wll" value="${editId?esc(equip(editId)?.wll):''}"></div>
-<div><label>Manufacturer</label><input name="maker" value="${editId?esc(equip(editId)?.maker):''}"></div>
-<div><label>Serial number</label><input name="serial" value="${editId?esc(equip(editId)?.serial):''}"></div>
-<div><label>Storage location</label><input name="location" value="${editId?esc(equip(editId)?.location):''}"></div>
-<div><label>Registered date</label><input type="date" name="registered" value="${editId?esc(equip(editId)?.registered):new Date().toISOString().slice(0,10)}"></div>
-<div class="full actions"><button>${editId?'SAVE CHANGES':'ADD TO REGISTER'}</button><button type="button" class="dark" onclick="editId=null;render()">CANCEL</button></div></form></div>
-<div class="panel"><h3>Registered equipment</h3><div class="tablewrap"><table><thead><tr><th>ID</th><th>Description</th><th>Category</th><th>Size / WLL</th><th>Serial</th><th>Status</th><th>Next inspection</th><th>Actions</th></tr></thead><tbody>${db.equipment.map(e=>`<tr><td>${esc(e.id)}</td><td>${esc(e.desc)}</td><td>${esc(e.cat)}</td><td>${esc(e.size)} / ${esc(e.wll)}</td><td>${esc(e.serial)}</td><td>${tag(status(e))}</td><td>${esc(e.nextDue||'—')}</td><td><button class="dark" onclick="editEquip('${e.id}')">EDIT</button></td></tr>`).join('')||'<tr><td colspan="8">No equipment registered yet.</td></tr>'}</tbody></table></div></div>`;
-document.getElementById('equipForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target));let old=editId?equip(editId):null;if(!old&&equip(f.id)){alert('That equipment ID already exists.');return}if(old)Object.assign(old,f);else db.equipment.push({...f,status:'Available',created:new Date().toISOString()});editId=null;save();render()}}
-function editEquip(i){editId=i;go('equipment')}
-function options(){return db.equipment.map(e=>`<option value="${esc(e.id)}">${esc(e.id)} — ${esc(e.desc)}</option>`).join('')}
-function checklist(cat){let sets={'Shackles':['ID / markings readable','WLL markings visible','No cracks','No excessive wear or deformation','Pin and body acceptable','No unauthorised modifications'],'Webbing Slings':['ID label readable','No cuts or tears','No damaged stitching','No chemical or heat damage','No damaged eyes or fittings'],'Chain Slings':['ID tag readable','No damaged or stretched links','No cracks or deformation','Hooks and safety catches acceptable','No damaged connecting components'],'Other Lifting Equipment':['Identification and rating readable','No cracks, damage or deformation','No excessive wear','Moving parts and safety devices acceptable','No unauthorised modifications']};return sets[cat]||sets['Other Lifting Equipment']}
-function preusePage(root){root.innerHTML=`<h2>Pre-use Inspection</h2><p class="muted">Must be completed before equipment can be booked out.</p><div class="panel"><form id="preForm"><div class="formgrid"><div><label>Equipment *</label><select name="eq" required><option value="">Select equipment</option>${options()}</select></div><div><label>Inspector *</label><input name="inspector" required></div><div><label>Date / time</label><input name="date" type="datetime-local" value="${dateNow()}" required></div><div><label>Overall comments</label><input name="comments"></div></div><h3 style="margin-top:20px">Inspection checklist</h3><div id="checks"></div><label>Defects / additional findings</label><textarea name="findings"></textarea><div class="actions"><button>SUBMIT INSPECTION</button></div></form></div><div class="panel"><h3>Recent pre-use inspections</h3>${historyTable(db.preuse)}</div>`;
-let form=document.getElementById('preForm');form.elements.eq.onchange=()=>drawChecks();function drawChecks(){let e=equip(form.elements.eq.value);document.getElementById('checks').innerHTML=e?checklist(e.cat).map((x,i)=>`<div class="checkrow"><span style="flex:1">${esc(x)}</span><select name="c${i}" required><option value="">Select</option><option>PASS</option><option>FAIL</option><option>N/A</option></select></div>`).join(''):'<p class="muted">Select equipment to load the correct checklist.</p>'}drawChecks();
-form.onsubmit=ev=>{ev.preventDefault();let f=Object.fromEntries(new FormData(form)),e=equip(f.eq),items=checklist(e.cat).map((x,i)=>({item:x,result:f['c'+i]}));let failed=items.some(x=>x.result==='FAIL');let rec={id:id(),eq:f.eq,inspector:f.inspector,date:f.date,comments:f.comments,findings:f.findings,items,result:failed?'FAIL':'PASS'};db.preuse.unshift(rec);if(failed){e.status='Quarantined';db.quarantine.unshift({id:id(),eq:e.id,reason:'Failed pre-use inspection',date:f.date,person:f.inspector,comments:f.findings||f.comments,active:true})}save();alert(failed?'Inspection failed. Equipment quarantined and blocked from book-out.':'Pre-use inspection passed. Equipment may be booked out if all other controls are met.');render()}}
-function historyTable(rows){return rows.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Equipment</th><th>Person</th><th>Result / details</th></tr></thead><tbody>${rows.slice(0,30).map(r=>`<tr><td>${fmt(r.date)}</td><td>${esc(r.eq)}</td><td>${esc(r.inspector||r.person||r.recipient||'—')}</td><td>${tag(r.result||r.reason||'Recorded')} ${esc(r.comments||r.findings||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No records yet.</p>'}
-function lastPreusePass(eq){return db.preuse.find(r=>r.eq===eq&&r.result==='PASS')}
-function bookoutPage(root){root.innerHTML=`<h2>Book Out Equipment</h2><div class="notice">Book-out is blocked unless a passed pre-use inspection exists and the equipment is available, not overdue, and not quarantined.</div><div class="panel"><form id="outForm" class="formgrid"><div><label>Equipment *</label><select name="eq" required><option value="">Select equipment</option>${options()}</select></div><div><label>Recipient / employee / contractor *</label><input name="recipient" required></div><div><label>Site / project *</label><input name="site" required></div><div><label>Issued by *</label><input name="issuer" required></div><div><label>Date / time</label><input name="date" type="datetime-local" value="${dateNow()}" required></div><div><label>Condition at issue</label><select name="condition"><option>Good</option><option>Fair</option><option>Defect noted</option></select></div><div class="full"><label>Comments / defects</label><textarea name="comments"></textarea></div><div class="full"><button>CONFIRM BOOK OUT</button></div></form></div><div class="panel"><h3>Currently booked out</h3>${movementTable('out')}</div>`;
-document.getElementById('outForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),eq=equip(f.eq);if(!eq)return;if(status(eq)!=='Available'){alert('Equipment is not available. Current status: '+status(eq));return}if(!lastPreusePass(eq.id)){alert('A passed pre-use inspection is required before book-out.');return}let r={id:id(),type:'out',...f};db.movements.unshift(r);eq.status='Booked Out';save();render()}}
-function movementTable(type){let a=db.movements.filter(m=>type==='out'?m.type==='out'&&!db.movements.some(n=>n.type==='in'&&n.outId===m.id):m.type==='in');return a.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Equipment</th><th>Recipient / returner</th><th>Site</th><th>Condition</th><th>Person</th></tr></thead><tbody>${a.map(m=>`<tr><td>${fmt(m.date)}</td><td>${esc(m.eq)}</td><td>${esc(m.recipient||m.returner)}</td><td>${esc(m.site||'—')}</td><td>${esc(m.condition||'—')}</td><td>${esc(m.issuer||m.receiver||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">No records.</p>'}
-function bookinPage(root){let outs=db.movements.filter(m=>m.type==='out'&&!db.movements.some(n=>n.type==='in'&&n.outId===m.id));root.innerHTML=`<h2>Book In Equipment</h2><div class="panel"><form id="inForm" class="formgrid"><div><label>Booked-out item *</label><select name="outId" required><option value="">Select active booking</option>${outs.map(o=>`<option value="${o.id}">${esc(o.eq)} — ${esc(o.recipient)} — ${esc(o.site)}</option>`).join('')}</select></div><div><label>Returner *</label><input name="returner" required></div><div><label>Date / time returned</label><input name="date" type="datetime-local" value="${dateNow()}" required></div><div><label>Receiving person *</label><input name="receiver" required></div><div><label>Return condition</label><select name="condition"><option>Good</option><option>Fair</option><option>Damaged / defect found</option></select></div><div class="full"><label>Comments / defects</label><textarea name="comments"></textarea></div><div class="full"><button>CONFIRM BOOK IN</button></div></form></div><div class="panel"><h3>Recent returns</h3>${movementTable('in')}</div>`;
-document.getElementById('inForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),out=db.movements.find(x=>x.id===f.outId),eq=equip(out.eq);let r={id:id(),type:'in',outId:out.id,eq:out.eq,recipient:out.recipient,site:out.site,...f};db.movements.unshift(r);if(f.condition==='Damaged / defect found'){eq.status='Quarantined';db.quarantine.unshift({id:id(),eq:eq.id,reason:'Damage / defect reported on return',date:f.date,person:f.receiver,comments:f.comments,active:true})}else eq.status='Available';save();render()}}
-function formalPage(root){root.innerHTML=`<h2>Formal Inspections</h2><div class="panel"><form id="formalForm" class="formgrid"><div><label>Equipment *</label><select name="eq" required><option value="">Select equipment</option>${options()}</select></div><div><label>Inspector / competent person *</label><input name="inspector" required></div><div><label>Inspection date *</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required></div><div><label>Result *</label><select name="result"><option>Passed</option><option>Failed</option></select></div><div><label>Next due date</label><input name="nextDue" type="date"></div><div><label>Corrective action</label><input name="action"></div><div class="full"><label>Findings / defects / comments</label><textarea name="findings"></textarea></div><div class="full"><button>RECORD FORMAL INSPECTION</button></div></form></div><div class="panel"><h3>Inspection history</h3>${historyTable(db.formal)}</div>`;
-document.getElementById('formalForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),eq=equip(f.eq);db.formal.unshift({...f,id:id()});eq.nextDue=f.nextDue||'';if(f.result==='Failed'){eq.status='Quarantined';db.quarantine.unshift({id:id(),eq:eq.id,reason:'Failed formal inspection',date:f.date,person:f.inspector,comments:f.findings,active:true})}else if(eq.status!=='Booked Out')eq.status='Available';save();render()}}
-function quarantinePage(root){root.innerHTML=`<h2>Quarantine</h2><div class="dangerbox">QUARANTINED — DO NOT USE</div><div class="panel"><h3>Place equipment in quarantine</h3><form id="qForm" class="formgrid"><div><label>Equipment *</label><select name="eq" required><option value="">Select equipment</option>${options()}</select></div><div><label>Reported by *</label><input name="person" required></div><div><label>Date</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div><label>Reason *</label><input name="reason" required></div><div class="full"><label>Comments / defect details</label><textarea name="comments"></textarea></div><div class="full"><button class="danger">QUARANTINE EQUIPMENT</button></div></form></div><div class="panel"><h3>Quarantine register</h3>${db.quarantine.length?db.quarantine.map(q=>`<div class="panel"><b>${esc(q.eq)} — ${esc(q.reason)}</b><p class="muted">${esc(q.date)} • Reported by ${esc(q.person)}</p><p>${esc(q.comments||'')}</p>${q.active?`<button class="greenbtn" onclick="releaseQ('${q.id}')">AUTHORISE RETURN TO SERVICE</button>`:tag('Released')}</div>`).join(''):'<p class="muted">No quarantine records.</p>'}</div>`;
-document.getElementById('qForm').onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),eq=equip(f.eq);eq.status='Quarantined';db.quarantine.unshift({...f,id:id(),active:true});save();render()}}
-function releaseQ(i){let q=db.quarantine.find(x=>x.id===i);let assessor=prompt('Competent person authorising return to service:');if(!assessor)return;let details=prompt('Assessment / authorisation details:');if(!details)return;let date=new Date().toISOString().slice(0,10);q.active=false;q.assessor=assessor;q.releaseDetails=details;q.releaseDate=date;let eq=equip(q.eq);if(eq)eq.status='Available';save();render()}
-function reportsPage(root){root.innerHTML=`<h2>Reports</h2><p class="muted">Select a report and use print to save a PDF, or export CSV.</p><div class="actions noprint"><button onclick="reportTable('all')">Complete Register</button><button class="dark" onclick="reportTable('out')">Booked Out</button><button class="dark" onclick="reportTable('due')">Due Soon</button><button class="dark" onclick="reportTable('overdue')">Overdue</button><button class="dark" onclick="reportTable('quarantine')">Quarantined</button><button class="greenbtn" onclick="exportCSV()">EXPORT REGISTER CSV</button><button class="dark" onclick="window.print()">PRINT / SAVE PDF</button></div><div class="panel" id="reportArea"><h3>Complete Equipment Register</h3>${reportEquip(db.equipment)}</div><div class="panel"><h3>Movement history</h3>${movementTable('in')}<p>All movement events recorded: ${db.movements.length}</p></div><div class="panel"><h3>Formal inspection history</h3>${historyTable(db.formal)}</div>`}
-function reportTable(t){let arr=db.equipment.filter(e=>t==='all'||(t==='out'&&status(e)==='Booked Out')||(t==='due'&&status(e)==='Inspection Due')||(t==='overdue'&&status(e)==='Overdue')||(t==='quarantine'&&status(e)==='Quarantined'));document.getElementById('reportArea').innerHTML=`<h3>${t.toUpperCase()} EQUIPMENT REPORT</h3>${reportEquip(arr)}`}
-function reportEquip(arr){return `<div class="tablewrap"><table><thead><tr><th>ID</th><th>Description</th><th>Category</th><th>Size</th><th>WLL</th><th>Manufacturer</th><th>Serial</th><th>Location</th><th>Status</th><th>Next due</th></tr></thead><tbody>${arr.map(e=>`<tr><td>${esc(e.id)}</td><td>${esc(e.desc)}</td><td>${esc(e.cat)}</td><td>${esc(e.size)}</td><td>${esc(e.wll)}</td><td>${esc(e.maker)}</td><td>${esc(e.serial)}</td><td>${esc(e.location)}</td><td>${esc(status(e))}</td><td>${esc(e.nextDue||'')}</td></tr>`).join('')||'<tr><td colspan="10">No matching equipment.</td></tr>'}</tbody></table></div>`}
-function exportCSV(){let cols=['id','cat','desc','size','wll','maker','serial','location','registered','nextDue'];let lines=[cols.join(','),...db.equipment.map(e=>cols.map(k=>'"'+String(e[k]||'').replace(/"/g,'""')+'"').join(','))];download(new Blob([lines.join('\\n')],{type:'text/csv'}),'lifting-gear-register.csv')}
-function backupPage(root){root.innerHTML=`<h2>Backup &amp; Restore</h2><div class="panel"><h3>Export full backup</h3><p class="muted">Creates a JSON backup containing equipment, pre-use inspections, formal inspections, movements and quarantine history. No photos are stored.</p><button class="greenbtn" onclick="backup()">DOWNLOAD FULL BACKUP</button></div><div class="panel"><h3>Restore backup</h3><p class="muted">Restoring replaces the data currently stored in this browser. Export a backup first.</p><label>Select backup JSON file</label><input id="restoreFile" type="file" accept=".json,application/json"><div class="actions"><button class="danger" onclick="restore()">RESTORE BACKUP</button></div></div><div class="notice">Your records are stored locally in this browser. Clearing browser data or changing devices can remove access to them. Keep backups in a safe location.</div>`}
-function download(blob,name){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function backup(){download(new Blob([JSON.stringify({app:'Lifting Gear Manager',version:2,exported:new Date().toISOString(),data:db},null,2)],{type:'application/json'}),'lifting-gear-backup.json')}
-function restore(){let file=document.getElementById('restoreFile').files[0];if(!file){alert('Choose a backup file first.');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),d=x.data||x;if(!Array.isArray(d.equipment)||!Array.isArray(d.movements)||!Array.isArray(d.formal))throw Error('Invalid backup structure');if(!confirm('This will replace all current app data. Continue?'))return;db={...empty(),...d};save();alert('Backup restored.');go('dashboard')}catch(e){alert('Could not restore this file: '+e.message)}};r.readAsText(file)}
-render();
-</script>
+<div id="toast" class="toast"></div>
+<dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" class="icon-btn">✕</button></div><div id="modalBody"></div></dialog>
+<script src="app.js"></script>
 </body></html>

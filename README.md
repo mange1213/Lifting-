@@ -1,25 +1,55 @@
-# Lifting Gear Management System
+# Lifting Gear Manager V2
 
-A single-user, local-storage Progressive Web App prototype for Android and GitHub Pages.
+A responsive, browser-based lifting equipment management app. It stores records locally in the browser using `localStorage`; it does not require accounts, cloud sync, a server, camera, photos or QR codes.
 
-## Run locally
-Open `index.html` in a modern browser for a basic preview. PWA installation and offline caching require HTTPS (GitHub Pages provides HTTPS).
+## Run the app
 
-## Publish to GitHub Pages
-1. Create a GitHub repository.
-2. Upload all files in this folder to the repository root.
-3. In repository Settings → Pages, publish from the main branch and root folder.
-4. Open the HTTPS Pages URL on Android Chrome.
-5. Use Chrome menu → Add to Home screen / Install app.
+1. Extract the ZIP file.
+2. Open `index.html` in a modern browser (Chrome or Edge recommended).
+3. Start by adding staff members, then register equipment.
+4. Use the navigation to record pre-use inspections, book-outs, book-ins, formal inspections and quarantine actions.
 
-## Data and backup
-Records are stored in browser localStorage on the device. Use Management → Backup & Restore → Download Backup regularly. A backup JSON can be restored on another phone.
+For best browser storage reliability, run the folder from a local web server rather than opening the HTML file directly. For example, if Python is installed, open a terminal in this folder and run:
 
-## Important limitations of this first prototype
-- Data is stored in the browser profile on this device. Clearing browser storage can delete records; keep external backups.
-- The app does not sync between devices.
-- Pre-use and return checklists are screening/record-keeping aids, not formal examinations.
-- Quarantine release captures the authorising person's name and assessment details. This prototype does not validate qualifications or legal authority.
-- Inspection intervals and next-due dates must be set according to applicable South African requirements, manufacturer instructions and the site's inspection programme.
-- Browser storage capacity is limited, especially when storing many photographs. Export backups regularly.
-- This prototype should be tested and reviewed before operational safety-critical use.
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Important data-storage warning
+
+- Data is stored only in the browser profile and device where the app is used.
+- Clearing browser data, using private/incognito mode, or changing browser/device may remove or make records unavailable.
+- Use **Reports & Backup → Download Full Backup** regularly and keep backup files somewhere safe.
+- Restoring a backup replaces the current data after validation; the app downloads a safety backup first.
+- No cloud synchronisation or multi-device sharing is included.
+
+## Included functions
+
+- Dashboard with six status counters and four equipment category tiles.
+- Equipment register with unique IDs and editable details.
+- Staff register with active/inactive status.
+- Category-specific pre-use checklists (PASS / FAIL / N/A).
+- Pre-use validity window configurable in settings (default 24 hours).
+- Book-out gate checks availability, quarantine/status, pre-use validity and overdue formal inspection.
+- Book-in with return condition; defects automatically quarantine equipment.
+- Formal inspection records, next due date and inspection status.
+- Quarantine history and competent-person release authorisation.
+- Movement history retained independently from equipment edits.
+- CSV reports and browser print / Save as PDF.
+- Full JSON backup and validated restore.
+- Responsive phone, tablet and desktop layout.
+
+## Safety and compliance
+
+This app is a record-keeping and equipment-management aid. It does not replace applicable South African legal requirements, competent-person inspections, manufacturer instructions, formal examination or certification, approved lifting procedures or site safety requirements. Equipment with a failed inspection or suspected defect must remain out of service until appropriately assessed and authorised.
+
+Inspection intervals and pre-use validity must be configured to match the approved site procedure and competent-person requirements. The default interval is not a declaration of legal compliance.
+
+## Project files
+
+- `index.html` — application shell and navigation
+- `styles.css` — industrial orange / neon green / charcoal responsive styling
+- `app.js` — local data model and application functions
+- `manifest.json` — future PWA metadata
